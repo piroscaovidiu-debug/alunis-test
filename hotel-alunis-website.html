@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Aluniș — Complex SPA Sovata</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --pine: #2C4A3E;
+  --pine-light: #3D6455;
+  --salt: #E8EDF0;
+  --cream: #F8F5F0;
+  --gold: #B8924A;
+  --gold-light: #D4A96A;
+  --warm-brown: #5C3D2E;
+  --charcoal: #1E2420;
+  --gray: #6B7575;
+  --white: #FFFFFF;
+  --border: rgba(44,74,62,0.12);
+  --shadow: rgba(30,36,32,0.10);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); font-size: 16px; line-height: 1.7; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(30,36,32,0.92);
+  backdrop-filter: blur(12px);
+  height: 64px; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(184,146,74,0.2);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; color: var(--gold-light);
+  text-decoration: none; letter-spacing: 0.06em;
+  display: flex; flex-direction: column; line-height: 1.1;
+}
+.nav-logo small { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); font-family: 'DM Sans', sans-serif; }
+.nav-links { display: flex; align-items: center; gap: 1.5rem; }
+.nav-links a { text-decoration: none; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold-light); }
+.nav-cta { background: var(--gold); color: var(--charcoal) !important; padding: 8px 18px; border-radius: 3px; font-weight: 700 !important; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--charcoal) !important; }
+.lang-toggle { background: none; border: 1px solid rgba(184,146,74,0.4); color: rgba(255,255,255,0.6); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; padding: 5px 12px; border-radius: 2px; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+.lang-toggle:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(175deg, #1a2e24 0%, #2C4A3E 45%, #4a6741 75%, #3a5535 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 2rem 5rem; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(184,146,74,0.08) 0%, transparent 65%);
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; justify-content: center;
+}
+.hero-eyebrow span { display: block; width: 40px; height: 1px; background: rgba(184,146,74,0.6); }
+.hero-eyebrow p { font-size: 11px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold-light); }
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  color: var(--white); line-height: 1.05;
+  margin-bottom: 1.25rem; max-width: 750px;
+}
+.hero h1 em { font-style: italic; color: var(--gold-light); }
+.hero-sub { font-size: 16px; color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto 2.5rem; font-weight: 300; }
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-gold { background: var(--gold); color: var(--charcoal); border: none; padding: 14px 32px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 3px; cursor: pointer; text-decoration: none; transition: background 0.2s; font-family: 'DM Sans', sans-serif; display: inline-block; }
+.btn-gold:hover { background: var(--gold-light); }
+.btn-ghost { background: transparent; color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.35); padding: 14px 32px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 3px; cursor: pointer; text-decoration: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif; display: inline-block; }
+.btn-ghost:hover { border-color: var(--gold-light); color: var(--gold-light); }
+.hero-pills { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.hero-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.55); font-size: 11px; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.08em; }
+
+/* STATS */
+.stats-bar { background: var(--charcoal); padding: 2.5rem 2rem; }
+.stats-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 1.5rem; text-align: center; }
+.stat h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; color: var(--gold-light); line-height: 1; margin-bottom: 4px; }
+.stat p { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+
+/* SECTION SHARED */
+section { padding: 5rem 2rem; }
+.s-inner { max-width: 1100px; margin: 0 auto; }
+.s-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+.s-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; color: var(--charcoal); margin-bottom: 1rem; }
+.s-lead { font-size: 16px; color: var(--gray); max-width: 520px; font-weight: 300; }
+.s-header { margin-bottom: 3rem; }
+
+/* ABOUT */
+#about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+@media(max-width:700px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.about-text p { color: var(--gray); margin-bottom: 1rem; font-size: 15px; }
+.about-text p strong { color: var(--pine); }
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+.af { background: var(--cream); border-radius: 8px; padding: 1rem; border-left: 3px solid var(--gold); }
+.af h4 { font-size: 13px; font-weight: 700; color: var(--pine); margin-bottom: 3px; }
+.af p { font-size: 12px; color: var(--gray); line-height: 1.5; margin: 0; }
+.about-img-panel {
+  background: linear-gradient(145deg, var(--pine) 0%, #1a2e24 100%);
+  border-radius: 12px; padding: 2.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.location-card { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 1.25rem; border: 1px solid rgba(255,255,255,0.08); }
+.location-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--gold-light); margin-bottom: 0.4rem; }
+.location-card p { font-size: 13px; color: rgba(255,255,255,0.55); margin: 0; line-height: 1.6; }
+.payment-icons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.5rem; }
+.pay-badge { background: rgba(184,146,74,0.15); border: 1px solid rgba(184,146,74,0.25); color: var(--gold-light); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 3px; }
+
+/* SERVICES */
+#services { background: var(--cream); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.5rem; }
+.svc-card { background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); transition: transform 0.25s, box-shadow 0.25s; }
+.svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px var(--shadow); }
+.svc-icon { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+.svc-icon.rooms { background: linear-gradient(135deg, #2C4A3E18, #2C4A3E30); }
+.svc-icon.spa { background: linear-gradient(135deg, #B8924A18, #B8924A30); }
+.svc-icon.tratament { background: linear-gradient(135deg, #4a677118, #4a677130); }
+.svc-icon.restaurant { background: linear-gradient(135deg, #6B3A2A18, #6B3A2A30); }
+.svc-icon.conferinte { background: linear-gradient(135deg, #3A3A5C18, #3A3A5C30); }
+.svc-icon.lacul { background: linear-gradient(135deg, #2A4A5C18, #2A4A5C30); }
+.svc-body { padding: 1.5rem; }
+.svc-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--charcoal); margin-bottom: 0.5rem; }
+.svc-body p { font-size: 13px; color: var(--gray); line-height: 1.65; margin-bottom: 1rem; }
+.svc-price { font-size: 12px; font-weight: 700; color: var(--pine); background: #2C4A3E14; display: inline-block; padding: 4px 10px; border-radius: 3px; letter-spacing: 0.05em; }
+
+/* OFFERS */
+#offers { background: var(--charcoal); }
+#offers .s-title { color: var(--white); }
+#offers .s-lead { color: rgba(255,255,255,0.5); }
+.offers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.25rem; }
+.offer-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,146,74,0.2); border-radius: 10px; padding: 1.75rem; transition: border-color 0.2s, background 0.2s; }
+.offer-card:hover { border-color: rgba(184,146,74,0.5); background: rgba(255,255,255,0.07); }
+.offer-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; display: block; }
+.offer-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem; }
+.offer-card p { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; }
+.offer-link { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); text-decoration: none; }
+.offer-link:hover { color: var(--gold); }
+
+/* PRICES */
+#prices { background: var(--white); }
+.prices-table-wrap { overflow-x: auto; margin-top: 2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--pine); color: var(--white); padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--charcoal); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: var(--cream); }
+.price-highlight { font-weight: 700; color: var(--pine); }
+.prices-note { font-size: 13px; color: var(--gray); margin-top: 1rem; padding: 1rem; background: var(--cream); border-radius: 8px; border-left: 3px solid var(--gold); }
+
+/* CONTACT */
+#contact { background: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+@media(max-width:700px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
+.contact-detail { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.5rem; }
+.c-icon { width: 38px; height: 38px; border-radius: 50%; background: var(--pine); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.c-text span { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray); }
+.c-text p { color: var(--charcoal); font-size: 14px; margin: 2px 0 0; }
+.c-text a { color: var(--pine); text-decoration: none; font-size: 14px; display: block; }
+.c-text a:hover { color: var(--gold); }
+.form-box { background: var(--white); border-radius: 16px; padding: 2.5rem; box-shadow: 0 4px 28px var(--shadow); }
+.form-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--charcoal); }
+.fg { margin-bottom: 1rem; }
+.fg label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); margin-bottom: 5px; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 10px 14px; border: 1.5px solid rgba(30,36,32,0.15); border-radius: 6px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--charcoal); background: var(--cream); outline: none; transition: border-color 0.2s; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--pine); }
+.fg textarea { resize: vertical; min-height: 90px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width:480px) { .form-row { grid-template-columns: 1fr; } }
+.btn-submit { width: 100%; padding: 14px; background: var(--pine); color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.2s; margin-top: 0.5rem; }
+.btn-submit:hover { background: var(--pine-light); }
+.form-ok { display: none; text-align: center; padding: 2rem; }
+.form-ok p { color: var(--pine); font-weight: 700; }
+
+/* FOOTER */
+footer { background: #111916; color: rgba(255,255,255,0.4); text-align: center; padding: 2.5rem 2rem; font-size: 12px; line-height: 2; }
+footer a { color: rgba(255,255,255,0.4); text-decoration: none; }
+footer a:hover { color: var(--gold-light); }
+footer strong { color: var(--gold-light); }
+
+/* CHATBOT */
+.fab { position: fixed; bottom: 1.75rem; right: 1.75rem; width: 56px; height: 56px; border-radius: 50%; background: var(--pine); border: 2px solid var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 300; box-shadow: 0 4px 20px rgba(44,74,62,0.45); transition: transform 0.2s; }
+.fab:hover { transform: scale(1.08); }
+.chat-win { position: fixed; bottom: 5.5rem; right: 1.75rem; width: 350px; max-height: 520px; background: var(--white); border-radius: 18px; box-shadow: 0 8px 50px rgba(30,36,32,0.22); display: flex; flex-direction: column; z-index: 299; overflow: hidden; transform: scale(0.88) translateY(16px); opacity: 0; pointer-events: none; transition: all 0.25s cubic-bezier(0.34,1.5,0.64,1); }
+.chat-win.open { transform: scale(1) translateY(0); opacity: 1; pointer-events: all; }
+.ch-head { background: linear-gradient(135deg, var(--pine), #1a2e24); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 10px; }
+.ch-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(184,146,74,0.25); border: 1px solid rgba(184,146,74,0.4); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.ch-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 1px; }
+.ch-info span { font-size: 10px; opacity: 0.6; }
+.ch-x { margin-left: auto; background: none; border: none; color: white; font-size: 20px; cursor: pointer; opacity: 0.6; transition: opacity 0.15s; }
+.ch-x:hover { opacity: 1; }
+.ch-msgs { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 8px; background: #f3f6f4; }
+.msg { max-width: 84%; padding: 9px 13px; border-radius: 12px; font-size: 13px; line-height: 1.55; animation: mi 0.2s ease; }
+@keyframes mi { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:none} }
+.msg.bot { background: var(--white); color: var(--charcoal); border: 1px solid var(--border); border-bottom-left-radius: 3px; align-self: flex-start; }
+.msg.user { background: var(--pine); color: white; border-bottom-right-radius: 3px; align-self: flex-end; }
+.msg.typing { opacity: 0.55; font-style: italic; color: var(--gray); background: var(--white); }
+.qr { display: flex; flex-wrap: wrap; gap: 6px; padding: 0.6rem 1rem; background: #f3f6f4; border-top: 1px solid var(--border); }
+.qrb { background: var(--white); border: 1px solid rgba(44,74,62,0.2); color: var(--pine); border-radius: 12px; padding: 4px 11px; font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background 0.15s; }
+.qrb:hover { background: var(--cream); }
+.ch-inp { display: flex; gap: 8px; padding: 0.7rem 1rem; background: var(--white); border-top: 1px solid var(--border); }
+.chi { flex: 1; border: 1.5px solid rgba(30,36,32,0.15); border-radius: 18px; padding: 8px 14px; font-size: 13px; font-family: 'DM Sans', sans-serif; background: var(--cream); outline: none; }
+.chi:focus { border-color: var(--pine); }
+.chs { width: 34px; height: 34px; border-radius: 50%; background: var(--pine); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: white; font-size: 15px; transition: background 0.15s; }
+.chs:hover { background: var(--pine-light); }
+
+@media(max-width:768px) {
+  nav { padding: 0 1rem; }
+  .nav-links a:not(.nav-cta):not(.lang-toggle) { display: none; }
+  .chat-win { width: calc(100vw - 2rem); right: 1rem; }
+  section { padding: 3.5rem 1.25rem; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width:480px) {
+  .hero h1 { font-size: 2.5rem; }
+  .about-features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    Hotel Aluniș
+    <small>Complex SPA · Sovata</small>
+  </a>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-ro="Despre">Despre</a>
+    <a href="#services" data-en="Services" data-ro="Servicii">Servicii</a>
+    <a href="#offers" data-en="Offers" data-ro="Oferte">Oferte</a>
+    <a href="#prices" data-en="Prices" data-ro="Tarife">Tarife</a>
+    <a href="https://sovata-alunis.ro/rezervari" class="nav-cta" target="_blank" data-en="Book Now" data-ro="Rezervă">Rezervă</a>
+    <button class="lang-toggle" id="langBtn">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">
+    <span></span>
+    <p data-en="Hotel & Health SPA · Sovata, Transylvania" data-ro="Hotel & SPA Balnear · Sovata, Transilvania">Hotel & SPA Balnear · Sovata, Transilvania</p>
+    <span></span>
+  </div>
+  <h1 data-en="Your Sanctuary in the <em>Heart of Transylvania</em>" data-ro="Sanctuarul Tău în <em>Inima Transilvaniei</em>">Sanctuarul Tău în <em>Inima Transilvaniei</em></h1>
+  <p class="hero-sub" data-en="Nestled beside Lacul Ursu — Europe's unique heliotherm lake — Hotel Aluniș invites you to discover genuine balneoclimatic wellness in elegant comfort." data-ro="Lângă Lacul Ursu — lacul helioterm unic în Europa — Hotel Aluniș vă invită să descoperiți bunăstare balneoclimaterică autentică într-un cadru elegant.">Lângă Lacul Ursu — lacul helioterm unic în Europa — Hotel Aluniș vă invită să descoperiți bunăstare balneoclimaterică autentică într-un cadru elegant.</p>
+  <div class="hero-btns">
+    <a href="https://sovata-alunis.ro/rezervari" class="btn-gold" target="_blank" data-en="Book Your Stay" data-ro="Rezervă Acum">Rezervă Acum</a>
+    <a href="#services" class="btn-ghost" data-en="Explore Services" data-ro="Descoperă Serviciile">Descoperă Serviciile</a>
+  </div>
+  <div class="hero-pills">
+    <span class="hero-pill" data-en="Wellness & SPA" data-ro="Wellness & SPA">Wellness & SPA</span>
+    <span class="hero-pill" data-en="Saline Treatments" data-ro="Tratament Balnear">Tratament Balnear</span>
+    <span class="hero-pill" data-en="Restaurant" data-ro="Restaurant">Restaurant</span>
+    <span class="hero-pill" data-en="Conference Rooms" data-ro="Săli de Conferință">Săli de Conferință</span>
+    <span class="hero-pill" data-en="Lacul Negru Beach" data-ro="Ștrand Lacul Negru">Ștrand Lacul Negru</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><h3>★★★</h3><p data-en="Hotel Rating" data-ro="Clasificare Hotel">Clasificare Hotel</p></div>
+    <div class="stat"><h3>15+</h3><p data-en="Years of Excellence" data-ro="Ani de Excelență">Ani de Excelență</p></div>
+    <div class="stat"><h3>3</h3><p data-en="Treatment Facilities" data-ro="Baze de Tratament">Baze de Tratament</p></div>
+    <div class="stat"><h3>⁴⁄₅</h3><p data-en="Guest Satisfaction" data-ro="Satisfacția Oaspeților">Satisfacția Oaspeților</p></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="s-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="s-tag" data-en="About Aluniș" data-ro="Despre Aluniș">Despre Aluniș</p>
+        <h2 class="s-title" data-en="Discover Sovata's Finest Resort" data-ro="Complexul de Wellness din Inima Sovata">Complexul de Wellness din Inima Sovata</h2>
+        <p data-en="Enjoy the attractions of one of Transylvania's most prized spa resorts from the elegant comfort of Complex SPA Aluniș. We invite you to live an experience that delights the senses, relaxes the body, and banishes stress." data-ro="Bucurați-vă de atracțiile uneia dintre cele mai apreciate stațiuni balneare transilvănene, din confortul elegant al Complexului SPA Aluniș. Vă invităm să trăiți o experiență care vă răsfață simțurile, vă relaxează corpul și vă alungă stresul.">Bucurați-vă de atracțiile uneia dintre cele mai apreciate stațiuni balneare transilvănene, din confortul elegant al Complexului SPA Aluniș. Vă invităm să trăiți o experiență care vă răsfață simțurile, vă relaxează corpul și vă alungă stresul.</p>
+        <p data-en="Sovata is a unique place in Europe, where tall fir forests surround the superb view of Lake Ursu — a heliotherm lake famed for its balneoclimatic qualities and the world's highest saline concentration." data-ro="Sovata este un loc unic în Europa, unde pădurea înaltă de brazi împrejmuiește priveliștea superbă a lacului Ursu — lac helioterm, vestit pentru calitățile balneoclimaterice și pentru cea mai mare concentrație de salină din lume.">Sovata este un loc unic în Europa, unde pădurea înaltă de brazi împrejmuiește priveliștea superbă a lacului Ursu — lac helioterm, vestit pentru calitățile balneoclimaterice și pentru cea mai mare concentrație de salină din lume.</p>
+        <div class="about-features">
+          <div class="af"><h4 data-en="Prime Location" data-ro="Locație Centrală">Locație Centrală</h4><p data-en="In the heart of the resort, steps from Lacul Ursu" data-ro="În centrul stațiunii, lângă Lacul Ursu">În centrul stațiunii, lângă Lacul Ursu</p></div>
+          <div class="af"><h4 data-en="Top Rated" data-ro="Rating de Top">Rating de Top</h4><p data-en="Trusted by guests returning year after year" data-ro="Oaspeți fideli care revin an de an">Oaspeți fideli care revin an de an</p></div>
+          <div class="af"><h4 data-en="Full Services" data-ro="Servicii Complete">Servicii Complete</h4><p data-en="Hotel, villas, restaurant, spa & beach" data-ro="Hotel, vile, restaurant, spa și ștrand">Hotel, vile, restaurant, spa și ștrand</p></div>
+          <div class="af"><h4 data-en="Special Offers" data-ro="Oferte Speciale">Oferte Speciale</h4><p data-en="Seasonal packages & treatment programs" data-ro="Pachete sezoniere & programe de tratament">Pachete sezoniere & programe de tratament</p></div>
+        </div>
+      </div>
+      <div class="about-img-panel">
+        <div class="location-card">
+          <h4 data-en="Hotel Aluniș ★★★" data-ro="Hotel Aluniș ★★★">Hotel Aluniș ★★★</h4>
+          <p data-en="Modern rooms & suites with SPA access included for packages" data-ro="Camere și apartamente moderne cu acces SPA inclus pentru pachete">Camere și apartamente moderne cu acces SPA inclus pentru pachete</p>
+        </div>
+        <div class="location-card">
+          <h4 data-en="Cabana Aluniș" data-ro="Cabana Aluniș">Cabana Aluniș</h4>
+          <p data-en="Cozy mountain cabin accommodation surrounded by forest" data-ro="Cazare rustică și primitoare înconjurată de pădure">Cazare rustică și primitoare înconjurată de pădure</p>
+        </div>
+        <div class="location-card">
+          <h4 data-en="Lacul Negru Complex" data-ro="Complexul Lacul Negru">Complexul Lacul Negru</h4>
+          <p data-en="Modern beach, restaurant & treatment base on the lake" data-ro="Ștrand modern, restaurant & bază de tratament pe lac">Ștrand modern, restaurant & bază de tratament pe lac</p>
+        </div>
+        <div class="location-card">
+          <h4 data-en="Accepted Payments" data-ro="Modalități de Plată">Modalități de Plată</h4>
+          <div class="payment-icons">
+            <span class="pay-badge">SODEXO</span>
+            <span class="pay-badge">EDENRED</span>
+            <span class="pay-badge">CHEQUES VACANCES</span>
+            <span class="pay-badge">Card</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-inner">
+    <div class="s-header">
+      <p class="s-tag" data-en="What We Offer" data-ro="Serviciile Noastre">Serviciile Noastre</p>
+      <h2 class="s-title" data-en="Experiences Crafted Around You" data-ro="Experiențe Create pentru Dumneavoastră">Experiențe Create pentru Dumneavoastră</h2>
+      <p class="s-lead" data-en="From restorative balneoclimatic treatments to fine dining, every detail is designed for your wellbeing." data-ro="De la tratamente balneoclimaterice restauratoare până la gastronomie rafinată, fiecare detaliu este conceput pentru bunăstarea dumneavoastră.">De la tratamente balneoclimaterice restauratoare până la gastronomie rafinată, fiecare detaliu este conceput pentru bunăstarea dumneavoastră.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon rooms">🏨</div>
+        <div class="svc-body">
+          <h3 data-en="Rooms & Penthouse Suite" data-ro="Camere & Apartament Penthouse">Camere & Apartament Penthouse</h3>
+          <p data-en="Modern, elegantly furnished rooms for 2 people. Minimum stay: 2 nights. Packages include meals and free SPA access." data-ro="Camere moderne, elegant mobilate pentru 2 persoane. Sejur minim: 2 nopți. Pachetele includ masă și acces SPA gratuit.">Camere moderne, elegant mobilate pentru 2 persoane. Sejur minim: 2 nopți. Pachetele includ masă și acces SPA gratuit.</p>
+          <span class="svc-price" data-en="From 290 lei/person/night" data-ro="De la 290 lei/pers/noapte">De la 290 lei/pers/noapte</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon spa">🌿</div>
+        <div class="svc-body">
+          <h3 data-en="Wellness & SPA" data-ro="Wellness & SPA">Wellness & SPA</h3>
+          <p data-en="Saline pool, jacuzzi, sauna, fitness & kinesitherapy. Saline aerosols and baths relieve stress, relax the body and improve health. Therapeutic benefits for allergic, rheumatic conditions and detoxification." data-ro="Piscină cu apă sărată, jacuzzi, saună, fitness & kinetoterapie. Aerosoli salini și băi pentru alungarea stresului. Indicații terapeutice pentru afecțiuni alergice, reumatismale și detoxifiere.">Piscină cu apă sărată, jacuzzi, saună, fitness & kinetoterapie. Indicații terapeutice pentru afecțiuni alergice, reumatismale și detoxifiere.</p>
+          <span class="svc-price" data-en="80 lei/day adult · 40 lei/day child (6–14)" data-ro="80 lei/zi adult · 40 lei/zi copil (6–14)">80 lei/zi adult · 40 lei/zi copil (6–14)</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon tratament">💧</div>
+        <div class="svc-body">
+          <h3 data-en="Balneoclimatic Treatments" data-ro="Tratament Balnear">Tratament Balnear</h3>
+          <p data-en="Saline hydrotherapy, salt room (halotherapy), and a full treatment base. The salt room recreates a microclimate similar to underground salt mines for respiratory and dermatological benefits." data-ro="Hidroterapie cu ape sărate, sală salină (haloterapie) și bază completă de tratament balnear. Indicații terapeutice pentru afecțiuni respiratorii, reumatismale și dermatologice.">Hidroterapie cu ape sărate, sală salină (haloterapie) și bază completă de tratament balnear. Indicații terapeutice pentru afecțiuni respiratorii, reumatismale și dermatologice.</p>
+          <span class="svc-price" data-en="Prophylactic, Curative & Intensive packages" data-ro="Pachete Profilactic, Curativ & Intensiv">Pachete Profilactic, Curativ & Intensiv</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon restaurant">🍽️</div>
+        <div class="svc-body">
+          <h3 data-en="Restaurant Aluniș" data-ro="Restaurant Aluniș">Restaurant Aluniș</h3>
+          <p data-en="Modern restaurant serving traditional and international cuisine. Meal voucher of 100 lei/person/day included in accommodation packages. Digital menu available." data-ro="Restaurant modern cu bucătărie tradițională și internațională. Bon valoric de 100 lei/pers/zi inclus în pachetele de cazare. Meniu digital disponibil.">Restaurant modern cu bucătărie tradițională și internațională. Bon valoric de 100 lei/pers/zi inclus în pachetele de cazare.</p>
+          <span class="svc-price" data-en="Included in accommodation packages" data-ro="Inclus în pachetele de cazare">Inclus în pachetele de cazare</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon conferinte">🏛️</div>
+        <div class="svc-body">
+          <h3 data-en="Conference Rooms" data-ro="Săli de Conferință">Săli de Conferință</h3>
+          <p data-en="Ideal venue for conferences, corporate events, team retreats and seminars in the heart of Transylvania, with full technical support and catering services." data-ro="Locație perfectă pentru conferințe, events corporate și seminarii în inima Transilvaniei, cu suport tehnic complet și servicii de catering.">Locație perfectă pentru conferințe, events corporate și seminarii în inima Transilvaniei, cu suport tehnic complet și catering.</p>
+          <span class="svc-price" data-en="Contact us for group rates" data-ro="Contactați-ne pentru tarife grup">Contactați-ne pentru tarife grup</span>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon lacul">🏊</div>
+        <div class="svc-body">
+          <h3 data-en="Lacul Negru Beach & Treatment" data-ro="Ștrand & Tratament Lacul Negru">Ștrand & Tratament Lacul Negru</h3>
+          <p data-en="Modern beach with restaurant and a separate treatment base on Lacul Negru. Enjoy the unique saline lake environment in a natural setting surrounded by Transylvanian forest." data-ro="Ștrand modern cu restaurant și bază de tratament pe Lacul Negru, înconjurat de pădure transilvăneană.">Ștrand modern cu restaurant și bază de tratament pe Lacul Negru, înconjurat de pădure transilvăneană.</p>
+          <span class="svc-price" data-en="Unique heliotherm lake experience" data-ro="Experiență unică pe lac helioterm">Experiență unică pe lac helioterm</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="s-inner">
+    <div class="s-header">
+      <p class="s-tag" data-en="Limited Promotions" data-ro="Promoții Limitate">Promoții Limitate</p>
+      <h2 class="s-title" data-en="Current Special Offers" data-ro="Oferte Speciale Curente">Oferte Speciale Curente</h2>
+      <p class="s-lead" data-en="Seasonal packages and treatment programs at exceptional value. Reserve early for the best rates." data-ro="Pachete sezoniere și programe de tratament la prețuri excepționale. Rezervați din timp.">Pachete sezoniere și programe de tratament la prețuri excepționale. Rezervați din timp.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Seasonal Offer" data-ro="Ofertă Sezonieră">Ofertă Sezonieră</span>
+        <h3 data-en="Easter Package" data-ro="Pachet Paște">Pachet Paște</h3>
+        <p data-en="Celebrate Easter in the mountains with full board, SPA access, and special holiday activities." data-ro="Sărbătoriți Paștele la munte cu pensiune completă, acces SPA și activități speciale de sărbătoare.">Sărbătoriți Paștele la munte cu pensiune completă, acces SPA și activități speciale.</p>
+        <a href="https://sovata-alunis.ro/oferte#pachet-paste-pachet-paste-17" class="offer-link" target="_blank" data-en="View details →" data-ro="Detalii →">Detalii →</a>
+      </div>
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Off-Season 2026" data-ro="Extrasezon 2026">Extrasezon 2026</span>
+        <h3 data-en="Off-Season Weekend 2026" data-ro="Weekend Extrasezon 2026">Weekend Extrasezon 2026</h3>
+        <p data-en="Enjoy the tranquility of Sovata in the off-season at special prices. Minimum 2 nights." data-ro="Bucurați-vă de liniștea Sovatei în extrasezon la prețuri speciale. Minim 2 nopți.">Bucurați-vă de liniștea Sovatei în extrasezon la prețuri speciale. Minim 2 nopți.</p>
+        <a href="https://sovata-alunis.ro/oferte#weekend-extrasezon-2026-weekend-extrasezon-2026-16" class="offer-link" target="_blank" data-en="View details →" data-ro="Detalii →">Detalii →</a>
+      </div>
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Treatment Package" data-ro="Pachet Tratament">Pachet Tratament</span>
+        <h3 data-en="Prophylactic Package" data-ro="Pachet Profilactic">Pachet Profilactic</h3>
+        <p data-en="Preventive balneoclimatic treatment program combining saline therapies, wellness and accommodation." data-ro="Program de tratament balnear preventiv care combină terapii saline, wellness și cazare.">Program de tratament balnear preventiv care combină terapii saline, wellness și cazare.</p>
+        <a href="https://sovata-alunis.ro/oferte#oferta-speciala-pachet-profilactic-2" class="offer-link" target="_blank" data-en="View details →" data-ro="Detalii →">Detalii →</a>
+      </div>
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Treatment Package" data-ro="Pachet Tratament">Pachet Tratament</span>
+        <h3 data-en="Curative Package" data-ro="Pachet Curativ">Pachet Curativ</h3>
+        <p data-en="Complete therapeutic program for intensive balneoclimatic treatment for rheumatic and respiratory conditions." data-ro="Program terapeutic complet pentru afecțiuni reumatismale și respiratorii.">Program terapeutic complet pentru afecțiuni reumatismale și respiratorii.</p>
+        <a href="https://sovata-alunis.ro/oferte#oferta-speciala-pachet-curativ-3" class="offer-link" target="_blank" data-en="View details →" data-ro="Detalii →">Detalii →</a>
+      </div>
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Treatment Package" data-ro="Pachet Tratament">Pachet Tratament</span>
+        <h3 data-en="Intensive Package" data-ro="Pachet Intensiv">Pachet Intensiv</h3>
+        <p data-en="Maximum intensity treatment combining all balneoclimatic facilities for deep therapeutic benefit." data-ro="Program de tratament cu intensitate maximă, combinând toate facilitățile balneoclimaterice.">Program de tratament cu intensitate maximă, combinând toate facilitățile balneoclimaterice.</p>
+        <a href="https://sovata-alunis.ro/oferte#oferta-speciala-pachet-intensiv-4" class="offer-link" target="_blank" data-en="View details →" data-ro="Detalii →">Detalii →</a>
+      </div>
+      <div class="offer-card">
+        <span class="offer-badge" data-en="Summer 2026 — Book Early!" data-ro="Vară 2026 — Rezervă Din Timp!">Vară 2026 — Rezervă Din Timp!</span>
+        <h3 data-en="Summer 2026 Rates Locked" data-ro="Tarife Vară 2026 Blocate">Tarife Vară 2026 Blocate</h3>
+        <p data-en="Reserve before 30.03.2026 with 30% advance and keep last year's summer prices. Advance is non-refundable but transferable." data-ro="Rezervați înainte de 30.03.2026 cu avans 30% și păstrați prețurile verii trecute. Avansul este nereturnabil dar transferabil.">Rezervați înainte de 30.03.2026 cu avans 30% și păstrați prețurile verii trecute.</p>
+        <a href="https://sovata-alunis.ro/rezervari" class="offer-link" target="_blank" data-en="Book now →" data-ro="Rezervă acum →">Rezervă acum →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="s-inner">
+    <div class="s-header">
+      <p class="s-tag" data-en="Transparent Pricing" data-ro="Tarife Transparente">Tarife Transparente</p>
+      <h2 class="s-title" data-en="Room & SPA Rates" data-ro="Tarife Cazare & SPA">Tarife Cazare & SPA</h2>
+    </div>
+    <div class="prices-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-en="Package (Accommodation & Board)" data-ro="Pachet (Cazare & Masă)">Pachet (Cazare & Masă)</th>
+            <th data-en="Period" data-ro="Perioadă">Perioadă</th>
+            <th data-en="Price/person" data-ro="Preț/persoană">Preț/persoană</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-en="Double room (2 people) + meal voucher 100 lei/day" data-ro="Cameră dublă (2 pers) + bon masă 100 lei/zi">Cameră dublă (2 pers) + bon masă 100 lei/zi</td>
+            <td>04.01 – 27.06.2026</td>
+            <td class="price-highlight">290 lei</td>
+          </tr>
+          <tr>
+            <td data-en="Single room + meal voucher 100 lei/day" data-ro="Cameră single + bon masă 100 lei/zi">Cameră single + bon masă 100 lei/zi</td>
+            <td>04.01 – 27.06.2026</td>
+            <td class="price-highlight">404 lei</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="background:#2C4A3E10;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--pine)" data-en="SPA Center Access — Free for accommodation package guests" data-ro="Acces Centru SPA — Gratuit pentru oaspeții cu pachete de cazare">Acces Centru SPA — Gratuit pentru oaspeții cu pachete de cazare</td>
+          </tr>
+          <tr>
+            <td data-en="SPA Center — Adult day pass" data-ro="Acces Centru SPA — Adult (zi)">Acces Centru SPA — Adult (zi)</td>
+            <td data-en="Walk-in" data-ro="Walk-in">Walk-in</td>
+            <td class="price-highlight">80 lei</td>
+          </tr>
+          <tr>
+            <td data-en="SPA Center — Child 6–14 years" data-ro="Acces Centru SPA — Copil 6–14 ani">Acces Centru SPA — Copil 6–14 ani</td>
+            <td data-en="Walk-in" data-ro="Walk-in">Walk-in</td>
+            <td class="price-highlight">40 lei</td>
+          </tr>
+          <tr>
+            <td data-en="SPA Center — Child 2–5 years" data-ro="Acces Centru SPA — Copil 2–5 ani">Acces Centru SPA — Copil 2–5 ani</td>
+            <td data-en="Walk-in" data-ro="Walk-in">Walk-in</td>
+            <td class="price-highlight">25 lei</td>
+          </tr>
+          <tr>
+            <td data-en="Sun lounger rental" data-ro="Închiriere șezlong">Închiriere șezlong</td>
+            <td data-en="Per day" data-ro="Per zi">Per zi</td>
+            <td class="price-highlight">10 lei</td>
+          </tr>
+          <tr>
+            <td data-en="Parking" data-ro="Parcare">Parcare</td>
+            <td data-en="Per day" data-ro="Per zi">Per zi</td>
+            <td class="price-highlight">10 lei</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prices-note">
+      <strong data-en="Important:" data-ro="Important:">Important:</strong>
+      <span data-en="Hotel day starts at 16:00, check-out at 11:00. Minimum stay: 2 nights. Pre-booking rates — reception rates are at least 10% higher. 30% advance required for firm reservations. Cancellations less than 48h (off-season) or 7 days (peak season) before arrival may incur first night charges." data-ro="Ziua hotelieră începe la ora 16:00, check-out la 11:00. Sejur minim: 2 nopți. Tarife valabile cu rezervare prealabilă — tarifele de recepție sunt cu cel puțin 10% mai mari. Rezervările ferme necesită 30% avans. Anulările cu mai puțin de 48h (extrasezon) sau 7 zile (sezon) pot implica reținerea contravalorii primei nopți.">Ziua hotelieră începe la ora 16:00, check-out la 11:00. Sejur minim: 2 nopți. Tarife valabile cu rezervare prealabilă — tarifele de recepție sunt cu cel puțin 10% mai mari. Rezervările ferme necesită 30% avans.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="s-tag" data-en="Get in Touch" data-ro="Contactați-ne">Contactați-ne</p>
+        <h2 class="s-title" data-en="We Look Forward to Welcoming You" data-ro="Vă Așteptăm cu Drag">Vă Așteptăm cu Drag</h2>
+        <p style="color:var(--gray);margin-bottom:2rem;font-size:15px;font-weight:300" data-en="Ready to book or have questions? Our team is here to help you plan the perfect getaway." data-ro="Gata să rezervați sau aveți întrebări? Echipa noastră vă stă la dispoziție pentru planificarea vacanței perfecte.">Gata să rezervați sau aveți întrebări? Echipa noastră vă stă la dispoziție.</p>
+        <div class="contact-detail">
+          <div class="c-icon">📍</div>
+          <div class="c-text"><span data-en="Address" data-ro="Adresă">Adresă</span><p>Str. Trandafirilor nr. 72/1, Sovata, jud. Mureș</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">📞</div>
+          <div class="c-text"><span data-en="Phone" data-ro="Telefon">Telefon</span><a href="tel:+40265570551">+40 265-570.551</a><a href="tel:+40265570552">+40 265-570.552</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">✉️</div>
+          <div class="c-text"><span>Email</span><a href="mailto:office@sovata-alunis.ro">office@sovata-alunis.ro</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon">🌐</div>
+          <div class="c-text"><span data-en="Website" data-ro="Website">Website</span><a href="https://sovata-alunis.ro" target="_blank">sovata-alunis.ro</a></div>
+        </div>
+      </div>
+      <div class="form-box" id="formBox">
+        <h3 data-en="Send a Reservation Request" data-ro="Trimite o Cerere de Rezervare">Trimite o Cerere de Rezervare</h3>
+        <div class="form-row">
+          <div class="fg"><label data-en="First Name" data-ro="Prenume">Prenume</label><input type="text" id="fn" placeholder="Ion"></div>
+          <div class="fg"><label data-en="Last Name" data-ro="Nume">Nume</label><input type="text" id="ln" placeholder="Popescu"></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" id="em" placeholder="ion@email.ro"></div>
+        <div class="fg"><label data-en="Phone" data-ro="Telefon">Telefon</label><input type="tel" id="ph" placeholder="+40 7xx xxx xxx"></div>
+        <div class="form-row">
+          <div class="fg"><label data-en="Check-in" data-ro="Sosire">Sosire</label><input type="date" id="ci"></div>
+          <div class="fg"><label data-en="Check-out" data-ro="Plecare">Plecare</label><input type="date" id="co"></div>
+        </div>
+        <div class="fg">
+          <label data-en="Accommodation Type" data-ro="Tip Cazare">Tip Cazare</label>
+          <select id="rt">
+            <option data-en="Hotel Aluniș — Double Room" data-ro="Hotel Aluniș — Cameră Dublă">Hotel Aluniș — Cameră Dublă</option>
+            <option data-en="Hotel Aluniș — Single Room" data-ro="Hotel Aluniș — Cameră Single">Hotel Aluniș — Cameră Single</option>
+            <option data-en="Penthouse Apartment" data-ro="Apartament Penthouse">Apartament Penthouse</option>
+            <option data-en="Cabana Aluniș" data-ro="Cabana Aluniș">Cabana Aluniș</option>
+          </select>
+        </div>
+        <div class="fg"><label data-en="Message (optional)" data-ro="Mesaj (opțional)">Mesaj (opțional)</label><textarea id="msg" placeholder="Cereri speciale, tratamente dorite..."></textarea></div>
+        <button class="btn-submit" onclick="doSubmit()" data-en="Send Request" data-ro="Trimite Cererea">Trimite Cererea</button>
+        <div class="form-ok" id="formOk"><p data-en="✓ Thank you! We'll contact you within 24 hours." data-ro="✓ Mulțumim! Vă vom contacta în 24 de ore.">✓ Mulțumim! Vă vom contacta în 24 de ore.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Hotel Aluniș — Complex SPA Sovata</strong><br>
+  Str. Trandafirilor nr. 72/1, Sovata, jud. Mureș &nbsp;·&nbsp;
+  <a href="tel:+40265570551">+40 265-570.551</a> &nbsp;·&nbsp;
+  <a href="mailto:office@sovata-alunis.ro">office@sovata-alunis.ro</a><br><br>
+  <span data-en="© 2026 Aluniș. All rights reserved." data-ro="© 2026 Aluniș. Toate drepturile rezervate.">© 2026 Aluniș. Toate drepturile rezervate.</span>
+  &nbsp;·&nbsp; <a href="https://sovata-alunis.ro/termeni-si-conditii" target="_blank" data-en="Terms & Conditions" data-ro="Termeni și Condiții">Termeni și Condiții</a>
+  &nbsp;·&nbsp; <a href="https://sovata-alunis.ro/politica-de-confidentialitate" target="_blank" data-en="Privacy Policy" data-ro="Politică de Confidențialitate">Politică de Confidențialitate</a>
+</footer>
+
+<!-- CHATBOT FAB -->
+<button class="fab" id="fab">💬</button>
+
+<!-- CHAT WINDOW -->
+<div class="chat-win" id="cw">
+  <div class="ch-head">
+    <div class="ch-avatar">🌿</div>
+    <div class="ch-info">
+      <h4 data-en="Aluniș Concierge" data-ro="Concierge Aluniș">Concierge Aluniș</h4>
+      <span data-en="Ask about rooms, treatments, prices..." data-ro="Întrebați despre camere, tratamente, tarife...">Întrebați despre camere, tratamente, tarife...</span>
+    </div>
+    <button class="ch-x" id="cClose">×</button>
+  </div>
+  <div class="ch-msgs" id="cMsgs"></div>
+  <div class="qr" id="qr">
+    <button class="qrb" data-en="Room prices" data-ro="Tarife camere" onclick="sq(this)">Tarife camere</button>
+    <button class="qrb" data-en="SPA access" data-ro="Acces SPA" onclick="sq(this)">Acces SPA</button>
+    <button class="qrb" data-en="Treatments" data-ro="Tratamente" onclick="sq(this)">Tratamente</button>
+    <button class="qrb" data-en="How to get here" data-ro="Cum ajungem" onclick="sq(this)">Cum ajungem</button>
+    <button class="qrb" data-en="Special offers" data-ro="Oferte speciale" onclick="sq(this)">Oferte speciale</button>
+  </div>
+  <div class="ch-inp">
+    <input type="text" class="chi" id="ci2" placeholder="Scrieți mesajul...">
+    <button class="chs" id="csend">→</button>
+  </div>
+</div>
+
+<script>
+let lang='ro', open=false, greeted=false, hist=[];
+const t={
+  ro:{greet:"Bună ziua! Bine ați venit la Hotel Aluniș — Complex SPA Sovata 🌿\nCum vă pot ajuta? Pot răspunde la întrebări despre camere, tarife, tratamente balneare, accesul la SPA sau ofertele noastre speciale.",ph:"Scrieți mesajul...",typing:"Se scrie..."},
+  en:{greet:"Hello! Welcome to Hotel Aluniș — Complex SPA Sovata 🌿\nHow can I help you? I can answer questions about rooms, prices, balneoclimatic treatments, SPA access, or our special packages.",ph:"Type your message...",typing:"Typing..."}
+};
+const SYSTEM=`Ești concierge-ul virtual al Hotel Aluniș — Complex SPA Sovata. Răspunzi în aceeași limbă ca utilizatorul (română sau engleză). Ești cald, profesionist și concis (max 80 cuvinte).
+
+Date reale:
+- Adresă: Str. Trandafirilor nr. 72/1, Sovata, jud. Mureș, România
+- Telefon: +40 265-570.551 / +40 265-570.552
+- Email: office@sovata-alunis.ro
+- Website rezervări: https://sovata-alunis.ro/rezervari
+
+Tarife cazare (extrasezon ian-iun 2026):
+- Cameră dublă + bon masă 100 lei/zi: 290 lei/pers/noapte
+- Cameră single + bon masă 100 lei/zi: 404 lei/noapte
+- Sejur minim: 2 nopți. Avans 30% la rezervare.
+
+Tarife SPA (walk-in, gratuit pentru oaspeții cu pachete):
+- Adult: 80 lei/zi; Copil 6-14 ani: 40 lei/zi; Copil 2-5 ani: 25 lei/zi
+- Șezlong: 10 lei/zi; Parcare: 10 lei/zi
+
+Facilități: piscină apă sărată, jacuzzi, saună, fitness, kinetoterapie, sală salină, hidroterapie cu ape sărate, bază tratament balnear, restaurant, săli conferință, ștrand Lacul Negru, Cabana Aluniș.
+
+Oferte speciale: Pachet Paște, Weekend Extrasezon 2026, Pachet Profilactic, Curativ, Intensiv. Tarife vară 2026 blocate dacă rezervi până 30.03.2026 cu 30% avans.
+
+Acceptăm: card, SODEXO, EDENRED, CHEQUES VACANCES.
+
+Direcționează mereu spre rezervare sau contact direct pentru detalii specifice.`;
+
+function applyLang(){
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v=el.getAttribute('data-'+lang); if(!v) return;
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') el.placeholder=v;
+    else if(v.includes('<em>')) el.innerHTML=v;
+    else el.textContent=v;
+  });
+  document.querySelectorAll('select option[data-en]').forEach(o=>{o.textContent=o.getAttribute('data-'+lang)||o.textContent;});
+  document.getElementById('ci2').placeholder=t[lang].ph;
+  document.getElementById('langBtn').textContent=lang==='ro'?'EN':'RO';
+  document.querySelectorAll('.qrb').forEach(b=>{b.textContent=b.getAttribute('data-'+lang)||b.textContent;});
+}
+document.getElementById('langBtn').addEventListener('click',()=>{lang=lang==='ro'?'en':'ro';applyLang();});
+document.getElementById('fab').addEventListener('click',toggleChat);
+document.getElementById('cClose').addEventListener('click',()=>{open=false;document.getElementById('cw').classList.remove('open');});
+document.getElementById('csend').addEventListener('click',send);
+document.getElementById('ci2').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+
+function toggleChat(){
+  open=!open; document.getElementById('cw').classList.toggle('open',open);
+  if(open&&!greeted){greeted=true;setTimeout(()=>addMsg(t[lang].greet,'bot'),400);}
+}
+function addMsg(txt,type){
+  const c=document.getElementById('cMsgs'),d=document.createElement('div');
+  d.className='msg '+type; d.textContent=txt; c.appendChild(d); c.scrollTop=c.scrollHeight; return d;
+}
+function sq(btn){document.getElementById('ci2').value=btn.getAttribute('data-'+lang)||btn.textContent;send();}
+async function send(){
+  const inp=document.getElementById('ci2'),txt=inp.value.trim(); if(!txt) return;
+  inp.value=''; document.getElementById('qr').style.display='none';
+  addMsg(txt,'user'); hist.push({role:'user',content:txt});
+  const td=addMsg(t[lang].typing,'bot typing');
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:hist})});
+    const d=await r.json();
+    const rep=d.content?.[0]?.text||(lang==='ro'?'Ne pare rău, încearcați din nou sau sunați-ne.':'Sorry, please try again or call us.');
+    td.remove(); addMsg(rep,'bot'); hist.push({role:'assistant',content:rep});
+  }catch{td.remove();addMsg(lang==='ro'?'Eroare conexiune. Sunați la +40 265-570.551':'Connection error. Please call +40 265-570.551','bot');}
+}
+function doSubmit(){
+  const fn=document.getElementById('fn').value.trim(),em=document.getElementById('em').value.trim();
+  if(!fn||!em){alert(lang==='ro'?'Vă rugăm completați câmpurile obligatorii.':'Please fill required fields.');return;}
+  document.querySelector('.btn-submit').style.display='none';
+  document.getElementById('formOk').style.display='block';
+}
+applyLang();
+</script>
+</body>
+</html>
